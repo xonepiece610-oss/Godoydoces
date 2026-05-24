@@ -1,0 +1,195 @@
+export default function GodoysDoces() {
+  const phone = '556793436992';
+
+  // Instagram oficial integrado
+  const instagram = 'https://instagram.com/godoysdoces';
+
+  const products = [
+    {
+      name: 'Brownie Gourmet',
+      price: 'R$ 14,90',
+      image:
+        'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=1200&auto=format&fit=crop',
+      description: 'Brownie artesanal com muito chocolate e cobertura cremosa.',
+    },
+    {
+      name: 'Bolo de Pote',
+      price: 'R$ 12,90',
+      image:
+        'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1200&auto=format&fit=crop',
+      description: 'Camadas deliciosas de massa e recheio gourmet.',
+    },
+    {
+      name: 'Docinhos Gourmet',
+      price: 'R$ 2,50 un.',
+      image:
+        'https://images.unsplash.com/photo-1481391032119-d89fee407e44?q=80&w=1200&auto=format&fit=crop',
+      description: 'Docinhos feitos artesanalmente para festas e eventos.',
+    },
+  ];
+
+  const openWhatsApp = (productName) => {
+    const message = `Olá! Vim pelo site da Godoy's Doces e tenho interesse no produto: ${productName}`;
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f8fcff] text-gray-800">
+      <header className="bg-white shadow-sm sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-cyan-500">
+              Godoy's Doces
+            </h1>
+            <p className="text-sm text-gray-500">Confeitaria Artesanal</p>
+          </div>
+
+          <button
+            onClick={() => openWhatsApp('Atendimento Geral')}
+            className="bg-green-500 hover:bg-green-600 text-white px-5 py-3 rounded-2xl font-semibold transition"
+          >
+            WhatsApp
+          </button>
+        </div>
+      </header>
+
+      <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <span className="bg-cyan-100 text-cyan-700 px-4 py-2 rounded-full text-sm font-medium">
+            Doces artesanais premium
+          </span>
+
+          <h2 className="text-5xl font-bold mt-6 leading-tight">
+            Os doces mais irresistíveis da sua cidade 🍫
+          </h2>
+
+          <p className="text-gray-600 mt-6 text-lg leading-relaxed">
+            Conheça nossos brownies, bolos de pote e doces gourmet feitos
+            artesanalmente com muito sabor e carinho.
+          </p>
+
+          <div className="flex gap-4 mt-8 flex-wrap">
+            <button
+              onClick={() => openWhatsApp('Catálogo Completo')}
+              className="bg-cyan-500 hover:bg-cyan-600 text-white px-8 py-4 rounded-2xl font-semibold text-lg transition"
+            >
+              Pedir pelo WhatsApp
+            </button>
+
+            <button className="border border-cyan-400 text-cyan-600 px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-cyan-50 transition">
+              Ver Catálogo
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200&auto=format&fit=crop"
+            alt="Doces Gourmet"
+            className="rounded-3xl shadow-2xl object-cover h-[500px] w-full"
+          />
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 py-10">
+        <div className="text-center mb-14">
+          <h3 className="text-4xl font-bold text-cyan-600">Nossos Produtos</h3>
+          <p className="text-gray-500 mt-4 text-lg">
+            Escolha seu doce favorito e faça seu pedido pelo WhatsApp.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {products.map((product, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300"
+            >
+              <img
+                src={product.image}
+                alt={product.name}
+                className="h-72 w-full object-cover"
+              />
+
+              <div className="p-6">
+                <div className="flex justify-between items-start">
+                  <h4 className="text-2xl font-bold">{product.name}</h4>
+                  <span className="text-cyan-500 font-bold text-lg">
+                    {product.price}
+                  </span>
+                </div>
+
+                <p className="text-gray-600 mt-4 leading-relaxed">
+                  {product.description}
+                </p>
+
+                <button
+                  onClick={() => openWhatsApp(product.name)}
+                  className="w-full mt-6 bg-green-500 hover:bg-green-600 text-white py-4 rounded-2xl font-semibold text-lg transition"
+                >
+                  Encomendar no WhatsApp
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <div className="bg-cyan-500 rounded-[40px] p-12 text-center text-white shadow-2xl">
+          <h3 className="text-4xl font-bold">
+            Faça sua encomenda agora ✨
+          </h3>
+
+          <p className="mt-4 text-lg opacity-90">
+            Clique abaixo e peça diretamente pelo WhatsApp.
+          </p>
+
+          <button
+            onClick={() => openWhatsApp('Pedido Completo')}
+            className="mt-8 bg-white text-cyan-600 hover:bg-gray-100 px-10 py-5 rounded-2xl text-xl font-bold transition"
+          >
+            Fazer Pedido
+          </button>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 py-10">
+        <div className="bg-white rounded-[32px] shadow-lg p-10 flex flex-col md:flex-row items-center justify-between gap-8 border border-cyan-100">
+          <div>
+            <span className="bg-pink-100 text-pink-600 px-4 py-2 rounded-full text-sm font-semibold">
+              Instagram Oficial
+            </span>
+
+            <h3 className="text-3xl font-bold mt-5 text-gray-800">
+              Acompanhe nossos doces no Instagram 📸
+            </h3>
+
+            <p className="text-gray-600 mt-4 text-lg leading-relaxed max-w-2xl">
+              Veja novidades, promoções, encomendas especiais e fotos dos nossos produtos.
+            </p>
+          </div>
+
+          <a
+            href={instagram}
+            target="_blank"
+            className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-8 py-5 rounded-2xl font-bold text-lg shadow-lg hover:scale-105 transition"
+          >
+            Seguir no Instagram
+          </a>
+        </div>
+      </section>
+
+      <footer className="bg-white border-t border-gray-100 mt-10">
+        <div className="max-w-6xl mx-auto px-6 py-8 text-center text-gray-500">
+          © 2026 Godoy's Doces Confeitaria — Todos os direitos reservados.
+
+          <div className="mt-4 text-sm text-gray-400">
+            Projeto preparado para deploy na Netlify.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
